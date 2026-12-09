@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Performance Predictor</title>
+<style>
+:root{--ink:#17243a;--muted:#64748b;--line:#e5eaf1;--paper:#f5f7fb;--blue:#315efb;--blue2:#2148d8;--green:#13845b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#101d35,#233d70);color:white;padding:42px 22px 64px}
+.wrap{max-width:1040px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:#b9c9f7;font-weight:700}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:13px 0 12px;letter-spacing:-.04em}
+header p{color:#d7e0f5;max-width:650px;line-height:1.6;margin:0}
+main{max-width:1040px;margin:-30px auto 50px;padding:0 18px;position:relative}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 32px rgba(20,39,75,.06)}
+h2{font-size:18px;margin:0 0 5px;letter-spacing:-.02em}.sub{font-size:13px;color:var(--muted);margin:0 0 22px;line-height:1.5}
+.field{margin:20px 0}.field-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px}
+label{font-size:13px;font-weight:650}.value{font-size:13px;font-weight:750;color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+.hint{font-size:11px;color:var(--muted);margin-top:5px}
+button{border:0;border-radius:11px;background:var(--blue);color:white;font-size:14px;font-weight:750;padding:14px 18px;width:100%;cursor:pointer;transition:.2s}
+button:hover{background:var(--blue2);transform:translateY(-1px)}
+.result{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:19px 0 17px;border-bottom:1px solid var(--line)}
+.score{font-size:48px;letter-spacing:-.06em;font-weight:800;line-height:1}.score small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}
+.pill{font-size:11px;font-weight:800;letter-spacing:.07em;padding:8px 11px;border-radius:99px;background:#e8f7ef;color:#087447}
+.pill.pass{background:#eaf0ff;color:#3154c9}.pill.below{background:#fff0ed;color:#b33c2b}
+.chart-title{font-size:13px;font-weight:700;margin:22px 0 14px}.barrow{margin:15px 0}.barlabel{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px;color:#475569}.track{height:11px;background:#edf1f7;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#315efb,#7b91ff);width:0;transition:width .45s}
+.tips{margin-top:22px}.tips h3{font-size:14px;margin:0 0 10px}.tip{font-size:13px;line-height:1.5;color:#475569;background:#f7f9fc;border:1px solid #edf1f6;padding:11px 12px;border-radius:10px;margin:8px 0}
+.note{font-size:11px;line-height:1.55;color:#7b8798;margin-top:18px}
+footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}header{padding-bottom:56px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Machine learning · Academic insights</div>
+<h1>Student Exam<br>Performance Predictor</h1>
+<p>Explore how study habits, attendance, previous academic performance and rest can relate to an estimated examination score.</p>
+</div></header>
+<main><div class="layout">
+<section class="card">
+<h2>Student profile</h2><p class="sub">Adjust the values below, then generate a prediction.</p>
+<div class="field"><div class="field-head"><label for="study">Weekly study hours</label><span class="value" id="studyVal">20 hrs</span></div><input id="study" type="range" min="0" max="40" value="20"><div class="hint">Hours spent studying in a typical week</div></div>
+<div class="field"><div class="field-head"><label for="attendance">Attendance</label><span class="value" id="attendanceVal">80%</span></div><input id="attendance" type="range" min="50" max="100" value="80"><div class="hint">Percentage of classes attended</div></div>
+<div class="field"><div class="field-head"><label for="cgpa">Previous semester CGPA</label><span class="value" id="cgpaVal">7.5</span></div><input id="cgpa" type="range" min="4" max="10" step=".1" value="7.5"></div>
+<div class="field"><div class="field-head"><label for="sleep">Nightly sleep</label><span class="value" id="sleepVal">7 hrs</span></div><input id="sleep" type="range" min="4" max="9" step=".5" value="7"><div class="hint">Average hours of sleep per night</div></div>
+<div class="field"><div class="field-head"><label for="extra">Extracurricular activities</label></div><select id="extra"><option>Yes</option><option>No</option></select></div>
+<button id="predict">Predict exam score</button>
+</section>
+<section class="card" aria-live="polite">
+<h2>Your prediction</h2><p class="sub">An illustrative estimate based on the selected profile.</p>
+<div class="result"><div><div class="hint">PREDICTED EXAM SCORE</div><div class="score"><span id="score">—</span><small> / 100</small></div></div><span id="status" class="pill">Awaiting input</span></div>
+<div class="chart-title">Predicted score vs estimated class average</div>
+<div class="barrow"><div class="barlabel"><span>Your predicted score</span><strong id="yourLabel">—</strong></div><div class="track"><div class="fill" id="yourBar"></div></div></div>
+<div class="barrow"><div class="barlabel"><span>Estimated class average</span><strong id="avgLabel">—</strong></div><div class="track"><div class="fill" id="avgBar" style="background:linear-gradient(90deg,#8b98ad,#b8c2d1)"></div></div></div>
+<div class="tips"><h3>Personalised study tips</h3><div id="tips"><div class="tip">Your guidance will appear here after you generate a prediction.</div></div></div>
+<p class="note">Portfolio demo only: this standalone webpage uses a transparent illustrative scoring approximation, not your trained Random Forest model. The class average is a synthetic reference, not real institutional data. For validated predictions, connect the original Python model and use representative student data.</p>
+</section>
+</div></main>
+<footer>© 2026 Prasiddhi B. All rights reserved. · Student Exam Performance Predictor</footer>
+<script>
+const ids=["study","attendance","cgpa","sleep"];
+const formats={study:v=>`${v} hrs`,attendance:v=>`${v}%`,cgpa:v=>Number(v).toFixed(1),sleep:v=>`${v} hrs`};
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",()=>document.getElementById(id+"Val").textContent=formats[id](el.value));});
+function estimate(d){
+  const raw=20+d.study*.9+d.attendance*.25+d.cgpa*2.5+d.sleep*1.2+(d.extra==="Yes"?2:0);
+  return Math.max(0,Math.min(100,raw));
+}
+function classAverage(){
+  let total=0,n=1000;
+  for(let i=0;i<n;i++){
+    const study=((i*37)%1000)/1000*40;
+    const attendance=50+((i*61)%1000)/1000*50;
+    const cgpa=4+((i*29)%1000)/1000*6;
+    const sleep=4+((i*43)%1000)/1000*5;
+    const extra=i%2===0?"Yes":"No";
+    total+=estimate({study,attendance,cgpa,sleep,extra});
+  }
+  return total/n;
+}
+document.getElementById("predict").addEventListener("click",()=>{
+  const d={study:+document.getElementById("study").value,attendance:+document.getElementById("attendance").value,cgpa:+document.getElementById("cgpa").value,sleep:+document.getElementById("sleep").value,extra:document.getElementById("extra").value};
+  const score=estimate(d),avg=classAverage();
+  document.getElementById("score").textContent=score.toFixed(1);
+  document.getElementById("yourLabel").textContent=score.toFixed(1);
+  document.getElementById("avgLabel").textContent=avg.toFixed(1);
+  document.getElementById("yourBar").style.width=score+"%";
+  document.getElementById("avgBar").style.width=avg+"%";
+  const status=document.getElementById("status");
+  if(score>=75){status.textContent="DISTINCTION";status.className="pill"}
+  else if(score>=40){status.textContent="PASS";status.className="pill pass"}
+  else{status.textContent="BELOW PASS MARK";status.className="pill below"}
+  const tips=[];
+  if(d.sleep<6)tips.push("Aim for a more consistent sleep routine; you entered fewer than 6 hours per night.");
+  if(d.attendance<75)tips.push("Consider improving class attendance; your current entry is below 75%.");
+  if(d.study<10)tips.push("Try setting a regular weekly study schedule with manageable study blocks.");
+  if(d.cgpa<6)tips.push("Revisit foundational concepts and identify subjects where extra practice may help.");
+  if(!tips.length)tips.push("Keep your study routine consistent and review your progress regularly.");
+  document.getElementById("tips").innerHTML=tips.slice(0,2).map(t=>`<div class="tip">${t}</div>`).join("");
+});
+</script>
+</body>
+</html>
