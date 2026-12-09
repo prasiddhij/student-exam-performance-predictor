@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="etudiantassist is an organised engineering student workspace for study resources, project roadmaps and research.">
-<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#0b1220">
 <title>etudiantassist — Engineering, organised.</title>
 <style>
 :root{--bg:#eef2f5;--surface:#ffffff;--ink:#172b3a;--muted:#637687;--line:#dce5e9;--primary:#24566a;--soft:#e5f0f2;--green:#e7f2eb;--amber:#f5efe3;--shadow:0 18px 48px #20384a12}
@@ -35,6 +35,19 @@
 [data-theme=dark] .header{background:color-mix(in srgb,#101a2b 92%,transparent);border-color:#29384d}
 [data-theme=dark] .iconbtn,[data-theme=dark] .menu{background:#172438;border-color:#34445d;color:#e5edf8}
 [data-theme=light] body{background:linear-gradient(180deg,#edf3f5 0%,#f7f9fa 48%,#eaf0f2 100%)}
+
+/* Enforced night palette: dark mode is the initial experience */
+html[data-theme="dark"]{color-scheme:dark!important;--bg:#0b1220!important;--surface:#151f31!important;--ink:#e8eef7!important;--muted:#a6b5ca!important;--line:#2a3950!important;--primary:#9bc6dc!important;--soft:#21344b!important;--green:#193b35!important;--amber:#42351f!important;--shadow:0 18px 48px #0005!important}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#0b1220 0%,#101a2b 52%,#0b1422 100%)!important;color:#e8eef7!important}
+html[data-theme="dark"] .hero{background:linear-gradient(125deg,#111d30 0%,#17243a 55%,#20243a 100%)!important;border-color:#29384d!important}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .modalbox{background:#151f31!important;border-color:#2a3950!important;color:#e8eef7!important}
+html[data-theme="dark"] .float{background:#1a2940!important;border-color:#34445d!important;color:#e7edf7!important}
+html[data-theme="dark"] .field{background:#101a2b!important;border-color:#34445d!important;color:#edf2fb!important}
+html[data-theme="dark"] .btn.secondary{background:#24364d!important;color:#c6d9eb!important}
+html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .bookmark,html[data-theme="dark"] .iconbtn,html[data-theme="dark"] .menu{background:#172438!important;border-color:#34445d!important;color:#dbe6f3!important}
+html[data-theme="dark"] .tag{background:#24384c!important;color:#b8d8e8!important}
+html[data-theme="dark"] .empty{border-color:#34445d!important;color:#aebbd0!important}
+html[data-theme="dark"] .footer{border-color:#2a3950!important;color:#a6b5ca!important}
 </style>
 </head>
 <body>
@@ -132,7 +145,7 @@ document.getElementById("closeModal").onclick=()=>document.getElementById("modal
 ["researchSearch","researchDomain"].forEach(id=>document.getElementById(id).addEventListener("input",renderResearch));
 document.getElementById("globalSearch").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("query").value.trim();if(!q)return;document.getElementById("studySearch").value=q;document.getElementById("projectSearch").value=q;document.getElementById("researchSearch").value=q;renderAll();document.querySelector("#study").scrollIntoView();});
 document.getElementById("theme").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("etudiantassist-theme",dark?"dark":"light");document.getElementById("theme").textContent=dark?"☀":"☾"};
-if(localStorage.getItem("etudiantassist-theme")==="dark"){document.documentElement.dataset.theme="dark";document.getElementById("theme").textContent="☀"}
+document.documentElement.dataset.theme="dark";document.getElementById("theme").textContent="☀";
 document.getElementById("menu").onclick=()=>document.getElementById("navlinks").classList.toggle("open");document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelector(".footer .footrow").innerHTML="<span>© "+new Date().getFullYear()+" Prasiddhi B. All rights reserved.</span><span>etudiantassist · Learn · Build · Investigate</span>";
