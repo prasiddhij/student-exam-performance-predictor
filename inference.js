@@ -23,7 +23,8 @@ async function loadForest() {
 async function loadMetrics() {
   const response = await fetch("artifacts/metrics.json?v=20261210-4", { cache: "no-store" });
   if (!response.ok) throw new Error("Evaluation metrics could not be loaded (HTTP " + response.status + ").");
-  const raw = (await response.text()).trim().replace(/\\\\n\\s*$/, "");
+  let raw = (await response.text()).trim();
+  if (raw.endsWith("\\n")) raw = raw.slice(0, -2);
   try {
     const parsed = JSON.parse(raw);
     if (!Number.isFinite(parsed.mae) || !Number.isFinite(parsed.rmse) ||
