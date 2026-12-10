@@ -3,19 +3,13 @@ let forest = null;
 let modelMetrics = null;
 
 async function loadForest() {
-  const response = await fetch("artifacts/random_forest_model.json.gz.b64?v=20261210-2", { cache: "reload" });
+  const response = await fetch("artifacts/random_forest_model.json?v=20261210-3", { cache: "no-store" });
   if (!response.ok) throw new Error("The trained model artifact could not be loaded (HTTP " + response.status + ").");
-  const encoded = (await response.text()).trim();
-  let binary;
-  try { binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0)); }
-  catch (error) { throw new Error("The trained model artifact is not valid Base64. Please refresh the published model."); }
-  if (!("DecompressionStream" in window)) throw new Error("This browser cannot decompress the model artifact. Please use an up-to-date browser.");
   let parsed;
   try {
-    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
-    parsed = JSON.parse(await new Response(stream).text());
+    parsed = await response.json();
   } catch (error) {
-    throw new Error("The trained model file is invalid or incomplete. Refresh the site after the latest model build.");
+    throw new Error("The trained model JSON is malformed. Please wait for the latest model deployment.");
   }
   if (parsed.model_type !== "sklearn.ensemble.RandomForestRegressor" ||
       parsed.format_version !== 1 || !Array.isArray(parsed.trees) ||
