@@ -7,6 +7,7 @@
 <meta name="description" content="Explore the Student Exam Performance Predictor, an interactive educational portfolio demo by Prasiddhi B. Estimate exam performance using study hours, attendance, previous CGPA, sleep and extracurricular participation.">
 <meta name="keywords" content="student exam performance predictor, student performance prediction, machine learning project, academic performance, exam score estimator, Prasiddhi B">
 <meta name="author" content="Prasiddhi B">
+<meta name="copyright" content="Prasiddhi B">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://prasiddhij.github.io/student-exam-performance-predictor/">
 <meta property="og:type" content="website">
@@ -42,7 +43,7 @@ button:hover{background:var(--blue2);transform:translateY(-1px)}
 .chart-title{font-size:13px;font-weight:700;margin:22px 0 14px}.barrow{margin:15px 0}.barlabel{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px;color:#475569}.track{height:11px;background:#edf1f7;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#315efb,#7b91ff);width:0;transition:width .45s}
 .tips{margin-top:22px}.tips h3{font-size:14px;margin:0 0 10px}.tip{font-size:13px;line-height:1.5;color:#475569;background:#f7f9fc;border:1px solid #edf1f6;padding:11px 12px;border-radius:10px;margin:8px 0}
 .note{font-size:11px;line-height:1.55;color:#7b8798;margin-top:18px}
-footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px}
+footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px;line-height:1.9}footer a{color:var(--blue);text-decoration:none;margin:0 8px}footer a:hover{text-decoration:underline}
 @media(max-width:760px){.layout{grid-template-columns:1fr}header{padding-bottom:56px}.card{padding:20px}}
 </style>
 </head>
@@ -72,7 +73,7 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px}
 <p class="note">Portfolio demo only: this standalone webpage uses a transparent illustrative scoring approximation, not your trained Random Forest model. The class average is a synthetic reference, not real institutional data. For validated predictions, connect the original Python model and use representative student data.</p>
 </section>
 </div></main>
-<footer>© 2026 Prasiddhi B. All rights reserved. · Student Exam Performance Predictor</footer>
+<footer><div>© 2026 Prasiddhi B. All rights reserved in original project materials, subject to third-party rights and applicable law.</div><nav aria-label="Legal"><a href="copyright.html">Copyright Policy</a><a href="terms.html">Terms of Use</a></nav><div>Student Exam Performance Predictor</div></footer>
 <script>
 const ids=["study","attendance","cgpa","sleep"];
 const formats={study:v=>`${v} hrs`,attendance:v=>`${v}%`,cgpa:v=>Number(v).toFixed(1),sleep:v=>`${v} hrs`};
