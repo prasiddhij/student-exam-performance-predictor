@@ -12,6 +12,42 @@ The application accepts five inputs: weekly study hours, attendance percentage, 
 
 The Python training pipeline fits a `sklearn.ensemble.RandomForestRegressor` and exports its fitted decision-tree structures as JSON. The static website loads that JSON and traverses the trees in JavaScript to calculate the forest's mean prediction. This is inference using the fitted scikit-learn model, not a separately written score formula.
 
+## Application preview and screenshots
+
+**[Open the live predictor](https://prasiddhij.github.io/student-exam-performance-predictor/)** to interact with the browser-based prediction interface.
+
+> **Screenshot status:** No verified application screenshot files are currently committed in this repository. To keep the README accurate, no mock interface image is presented as a real capture. Add genuine browser captures under `docs/screenshots/` when available. Suggested captures: input form, prediction result and evaluation/metrics view.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    A[generate_dataset.py] --> B[Synthetic CSV data]
+    B --> C[train_model.py]
+    C --> D[RandomForestRegressor]
+    D --> E[Held-out evaluation]
+    D --> F[Export fitted trees to JSON]
+    E --> G[artifacts/metrics.json]
+    F --> H[artifacts/random_forest_model.json]
+    H --> I[inference.js]
+    G --> I
+    J[Browser input form] --> I
+    I --> K[Tree traversal and mean prediction]
+    K --> L[Displayed estimate]
+```
+
+## Implementation and design decisions
+
+- **Reproducibility:** the data generator and train/test split use fixed seeds so the workflow can be repeated.
+- **Real model inference:** Python trains the scikit-learn Random Forest. The frontend traverses the exported fitted trees and averages their leaf predictions; it does not substitute a hand-written score equation.
+- **Static deployment:** exporting the fitted tree structures allows browser-side inference on GitHub Pages without a continuously running Python server.
+- **Evaluation transparency:** MAE, RMSE and R² are stored with the training metadata and displayed with an explicit synthetic-data caveat.
+- **Responsible scope:** generated labels and test metrics describe this artificial dataset only. They are not evidence of real-world predictive validity and must not be used for decisions about real students.
+
+## Engineering contribution
+
+The implementation brings together deterministic data generation, model training, held-out evaluation, model serialization, JavaScript inference and automated tests. The model card documents intended use, data provenance and limitations.
+
 ## Machine-learning pipeline
 
 1. **Generate data:** `generate_dataset.py` creates 1,600 synthetic records by default, using NumPy's random generator with seed `2026`.
