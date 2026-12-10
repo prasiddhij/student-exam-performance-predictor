@@ -67,7 +67,7 @@ def main() -> None:
     args.model_output.parent.mkdir(parents=True, exist_ok=True)
     args.metrics_output.parent.mkdir(parents=True, exist_ok=True)
     args.model_output.write_text(json.dumps(export_forest(model), separators=(",", ":")))
-    args.metrics_output.write_text(json.dumps(metrics, indent=2) + "\\n")
+    args.metrics_output.write_text(json.dumps(metrics, indent=2) + "\n")
     compressed = gzip.compress(args.model_output.read_bytes(), compresslevel=9, mtime=0)
     web_artifact = args.model_output.with_suffix(".json.gz.b64")
     web_artifact.write_text(base64.b64encode(compressed).decode("ascii"))
