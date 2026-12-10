@@ -15,3 +15,24 @@ def test_dataset_schema_and_ranges():
     assert frame["sleep_hours_per_night"].between(4, 9).all()
     assert frame["extracurricular"].isin([0, 1]).all()
     assert frame["final_exam_score"].between(0, 100).all()
+
+def test_training_pipeline_exports_model_and_metrics(tmp_path):
+    import json
+    import subprocess
+    data_path = tmp_path / "students.csv"
+    model_path = tmp_path / "model.json"
+    metrics_path = tmp_path / "metrics.json"
+    generate_dataset(200, 123).to_csv(data_path, index=False)
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([
+        sys.executable, str(root / "train_model.py"),
+        "--data", str(data_path),
+        "--model-output", str(model_path),
+        "--metrics-output", str(metrics_path),
+    ], check=True, capture_output=True, text=True)
+    model = json.loads(model_path.read_text())
+    metrics = json.loads(metrics_path.read_text())
+    assert model["model_type"] == "sklearn.ensemble.RandomForestRegressor"
+    assert model["estimator_count"] == 10
+    assert len(model["trees"]) == 10
+    assert {"mae", "rmse", "r2"}.issubset(metrics)
