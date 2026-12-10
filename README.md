@@ -47,8 +47,6 @@ The current published version is a static website. No Python environment or inst
 | --- | --- |
 | `index.html` | Main interactive predictor demo and its embedded CSS/JavaScript. |
 | `student_exam_performance_predictor (1).html` | Additional standalone copy of the predictor demo. |
-| `copyright.html` | Project copyright information. |
-| `terms.html` | Terms of use. |
 | `robots.txt` | Crawler directives. |
 | `sitemap.xml` | Sitemap for the published site. |
 | `googlece3c24f6532a9804.html` | Search-engine site-verification file. |
@@ -67,7 +65,7 @@ For a genuine machine-learning deployment, add the training and inference source
 
 ## License and attribution
 
-See [copyright.html](copyright.html) and [terms.html](terms.html) for the project's published notices. No open-source license is declared in this repository; do not assume that the code is available for unrestricted reuse.
+No open-source license is declared in this repository. The absence of a license does not grant permission for unrestricted reuse; third-party materials remain subject to their own terms and licenses.
 
 ---
 
