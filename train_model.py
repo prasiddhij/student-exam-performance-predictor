@@ -1,6 +1,8 @@
 """Train, evaluate, and export a scikit-learn Random Forest for browser inference."""
 from pathlib import Path
 import argparse
+import base64
+import gzip
 import json
 import numpy as np
 import pandas as pd
@@ -65,9 +67,13 @@ def main() -> None:
     args.model_output.parent.mkdir(parents=True, exist_ok=True)
     args.metrics_output.parent.mkdir(parents=True, exist_ok=True)
     args.model_output.write_text(json.dumps(export_forest(model), separators=(",", ":")))
-    args.metrics_output.write_text(json.dumps(metrics, indent=2) + "\n")
+    args.metrics_output.write_text(json.dumps(metrics, indent=2) + "\\n")
+    compressed = gzip.compress(args.model_output.read_bytes(), compresslevel=9, mtime=0)
+    web_artifact = args.model_output.with_suffix(".json.gz.b64")
+    web_artifact.write_text(base64.b64encode(compressed).decode("ascii"))
     print(json.dumps(metrics, indent=2))
     print(f"Exported fitted model to {args.model_output}")
+    print(f"Exported static-site artifact to {web_artifact}")
 
 if __name__ == "__main__":
     main()
