@@ -8,7 +8,7 @@ A machine-learning portfolio project demonstrating reproducible synthetic-data g
 - `train_model.py` trains a `RandomForestRegressor` with a reproducible 80/20 split (seed 42).
 - The pipeline reports **MAE, RMSE, and R²**, exports the fitted tree structures to `artifacts/random_forest_model.json`, and creates the compressed browser artifact `artifacts/random_forest_model.json.gz.b64`.
 - `artifacts/metrics.json` contains held-out evaluation results.
-- The static website loads the compressed exported model and performs inference by traversing the fitted scikit-learn trees. It no longer uses the hand-written JavaScript scoring formula.
+- The static website loads the exported JSON model directly and performs inference by traversing the fitted scikit-learn trees. The compressed copy is retained as a compact distribution artifact. It no longer uses the hand-written JavaScript scoring formula.
 - `inference.js` validates the model artifact, computes the forest average, and renders predictions and evaluation metrics.
 
 ## Evaluation
