@@ -1,0 +1,1 @@
+This directory is populated by `python generate_dataset.py`. The generated CSV contains synthetic records only; it is not collected from real students. The default generator uses 1,600 rows and seed 2026. Re-run the script to recreate the dataset.
