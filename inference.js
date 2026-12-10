@@ -3,17 +3,14 @@ let forest = null;
 let modelMetrics = null;
 
 async function loadForest() {
-  const response = await fetch("artifacts/random_forest_model.json.gz.b64", { cache: "no-store" });
-  if (!response.ok) throw new Error("The trained model artifact could not be loaded.");
-  const encoded = (await response.text()).trim();
-  const binary = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
-  if (!("DecompressionStream" in window)) throw new Error("This browser cannot decompress the model artifact. Please use an up-to-date browser.");
-  const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
-  const parsed = JSON.parse(await new Response(stream).text());
+  const response = await fetch("artifacts/random_forest_model.json", { cache: "no-store" });
+  if (!response.ok) throw new Error("The trained model artifact could not be loaded (HTTP " + response.status + ").");
+  const parsed = await response.json();
   if (parsed.model_type !== "sklearn.ensemble.RandomForestRegressor" ||
       parsed.format_version !== 1 || !Array.isArray(parsed.trees) ||
-      parsed.feature_names.join("|") !== FEATURE_NAMES.join("|")) {
-    throw new Error("The model artifact has an unsupported format.");
+      parsed.feature_names.join("|") !== FEATURE_NAMES.join("|") ||
+      parsed.trees.length !== parsed.estimator_count) {
+    throw new Error("The trained model artifact is invalid or incomplete.");
   }
   return parsed;
 }
