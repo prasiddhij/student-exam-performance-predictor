@@ -2,7 +2,7 @@
 
 A machine-learning portfolio project demonstrating reproducible synthetic-data generation, Random Forest regression with scikit-learn, held-out evaluation, model export, and browser-side inference.
 
-**Live demo:** https://prasiddhij.github.io/student-exam-performance-predictor/
+**Live website:** [Student Exam Performance Predictor](https://prasiddhij.github.io/student-exam-performance-predictor/)
 
 > **Important:** This is an educational demonstration built with synthetic data. Its predictions and evaluation metrics must not be treated as validated estimates of real students' examination performance.
 
