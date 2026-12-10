@@ -35,4 +35,5 @@ def test_training_pipeline_exports_model_and_metrics(tmp_path):
     assert model["model_type"] == "sklearn.ensemble.RandomForestRegressor"
     assert model["estimator_count"] == 10
     assert len(model["trees"]) == 10
+    assert (tmp_path / "model.json.gz.b64").exists()
     assert {"mae", "rmse", "r2"}.issubset(metrics)
