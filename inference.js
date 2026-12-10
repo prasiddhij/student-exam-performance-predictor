@@ -21,9 +21,19 @@ async function loadForest() {
 }
 
 async function loadMetrics() {
-  const response = await fetch("artifacts/metrics.json", { cache: "no-store" });
-  if (!response.ok) throw new Error("Evaluation metrics could not be loaded.");
-  return response.json();
+  const response = await fetch("artifacts/metrics.json?v=20261210-4", { cache: "no-store" });
+  if (!response.ok) throw new Error("Evaluation metrics could not be loaded (HTTP " + response.status + ").");
+  const raw = (await response.text()).trim().replace(/\\\\n\\s*$/, "");
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Number.isFinite(parsed.mae) || !Number.isFinite(parsed.rmse) ||
+        !Number.isFinite(parsed.r2) || !Number.isFinite(parsed.synthetic_mean_score)) {
+      throw new Error("Required evaluation fields are missing.");
+    }
+    return parsed;
+  } catch (error) {
+    throw new Error("Evaluation metrics JSON is malformed or stale. Please reload after deployment. Details: " + error.message);
+  }
 }
 
 function predictTree(tree, features) {
