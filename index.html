@@ -44,7 +44,7 @@ button:hover{background:var(--blue2);transform:translateY(-1px)}
 .tips{margin-top:22px}.tips h3{font-size:14px;margin:0 0 10px}.tip{font-size:13px;line-height:1.5;color:#475569;background:#f7f9fc;border:1px solid #edf1f6;padding:11px 12px;border-radius:10px;margin:8px 0}
 .note{font-size:11px;line-height:1.55;color:#7b8798;margin-top:18px}
 footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px;line-height:1.9}footer a{color:var(--blue);text-decoration:none;margin:0 8px}footer a:hover{text-decoration:underline}
-@media(max-width:760px){.layout{grid-template-columns:1fr}header{padding-bottom:56px}.card{padding:20px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}header{padding-bottom:56px}.card{padding:20px}}\n.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.metric{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px}.metric span{display:block;font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:19px;margin-top:4px}.model-status{font-size:12px;margin-top:10px;color:var(--muted);line-height:1.5}.model-status.ready{color:#087447}.model-status.error{color:#b33c2b}button:disabled{opacity:.55;cursor:wait;transform:none}
 </style>
 </head>
 <body>
@@ -61,59 +61,19 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px;line-h
 <div class="field"><div class="field-head"><label for="cgpa">Previous semester CGPA</label><span class="value" id="cgpaVal">7.5</span></div><input id="cgpa" type="range" min="4" max="10" step=".1" value="7.5"></div>
 <div class="field"><div class="field-head"><label for="sleep">Nightly sleep</label><span class="value" id="sleepVal">7 hrs</span></div><input id="sleep" type="range" min="4" max="9" step=".5" value="7"><div class="hint">Average hours of sleep per night</div></div>
 <div class="field"><div class="field-head"><label for="extra">Extracurricular activities</label></div><select id="extra"><option>Yes</option><option>No</option></select></div>
-<button id="predict">Predict exam score</button>
+<button id="predict" disabled>Loading trained model…</button><p id="modelStatus" class="model-status" role="status">Loading the fitted Random Forest model…</p>
 </section>
 <section class="card" aria-live="polite">
-<h2>Your prediction</h2><p class="sub">An illustrative estimate based on the selected profile.</p>
+<h2>Your prediction</h2><p class="sub">Inference from the exported scikit-learn Random Forest model.</p>
 <div class="result"><div><div class="hint">PREDICTED EXAM SCORE</div><div class="score"><span id="score">—</span><small> / 100</small></div></div><span id="status" class="pill">Awaiting input</span></div>
 <div class="chart-title">Predicted score vs estimated class average</div>
 <div class="barrow"><div class="barlabel"><span>Your predicted score</span><strong id="yourLabel">—</strong></div><div class="track"><div class="fill" id="yourBar"></div></div></div>
-<div class="barrow"><div class="barlabel"><span>Estimated class average</span><strong id="avgLabel">—</strong></div><div class="track"><div class="fill" id="avgBar" style="background:linear-gradient(90deg,#8b98ad,#b8c2d1)"></div></div></div>
-<div class="tips"><h3>Personalised study tips</h3><div id="tips"><div class="tip">Your guidance will appear here after you generate a prediction.</div></div></div>
-<p class="note">Portfolio demo only: this standalone webpage uses a transparent illustrative scoring approximation, not your trained Random Forest model. The class average is a synthetic reference, not real institutional data. For validated predictions, connect the original Python model and use representative student data.</p>
+<div class="barrow"><div class="barlabel"><span>Synthetic dataset mean</span><strong id="avgLabel">—</strong></div><div class="track"><div class="fill" id="avgBar" style="background:linear-gradient(90deg,#8b98ad,#b8c2d1)"></div></div></div>
+<div class="chart-title">Held-out test-set metrics · synthetic data</div><div class="metrics"><div class="metric"><span>MAE</span><strong id="metricMae">—</strong></div><div class="metric"><span>RMSE</span><strong id="metricRmse">—</strong></div><div class="metric"><span>R²</span><strong id="metricR2">—</strong></div></div><div class="tips"><h3>Personalised study tips</h3><div id="tips"><div class="tip">Your guidance will appear here after you generate a prediction.</div></div></div>
+<p class="note">This page runs the fitted Random Forest trees exported from scikit-learn. Metrics are measured on a held-out synthetic test split only. Synthetic results do not establish real-world predictive accuracy; do not use this tool to grade, rank, or make decisions about real students. Read the model card for assumptions and limitations.</p>
 </section>
 </div></main>
 <footer><div>© 2026 Prasiddhi B. All rights reserved in original project materials, subject to third-party rights and applicable law.</div><div>Student Exam Performance Predictor</div></footer>
-<script>
-const ids=["study","attendance","cgpa","sleep"];
-const formats={study:v=>`${v} hrs`,attendance:v=>`${v}%`,cgpa:v=>Number(v).toFixed(1),sleep:v=>`${v} hrs`};
-ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",()=>document.getElementById(id+"Val").textContent=formats[id](el.value));});
-function estimate(d){
-  const raw=20+d.study*.9+d.attendance*.25+d.cgpa*2.5+d.sleep*1.2+(d.extra==="Yes"?2:0);
-  return Math.max(0,Math.min(100,raw));
-}
-function classAverage(){
-  let total=0,n=1000;
-  for(let i=0;i<n;i++){
-    const study=((i*37)%1000)/1000*40;
-    const attendance=50+((i*61)%1000)/1000*50;
-    const cgpa=4+((i*29)%1000)/1000*6;
-    const sleep=4+((i*43)%1000)/1000*5;
-    const extra=i%2===0?"Yes":"No";
-    total+=estimate({study,attendance,cgpa,sleep,extra});
-  }
-  return total/n;
-}
-document.getElementById("predict").addEventListener("click",()=>{
-  const d={study:+document.getElementById("study").value,attendance:+document.getElementById("attendance").value,cgpa:+document.getElementById("cgpa").value,sleep:+document.getElementById("sleep").value,extra:document.getElementById("extra").value};
-  const score=estimate(d),avg=classAverage();
-  document.getElementById("score").textContent=score.toFixed(1);
-  document.getElementById("yourLabel").textContent=score.toFixed(1);
-  document.getElementById("avgLabel").textContent=avg.toFixed(1);
-  document.getElementById("yourBar").style.width=score+"%";
-  document.getElementById("avgBar").style.width=avg+"%";
-  const status=document.getElementById("status");
-  if(score>=75){status.textContent="DISTINCTION";status.className="pill"}
-  else if(score>=40){status.textContent="PASS";status.className="pill pass"}
-  else{status.textContent="BELOW PASS MARK";status.className="pill below"}
-  const tips=[];
-  if(d.sleep<6)tips.push("Aim for a more consistent sleep routine; you entered fewer than 6 hours per night.");
-  if(d.attendance<75)tips.push("Consider improving class attendance; your current entry is below 75%.");
-  if(d.study<10)tips.push("Try setting a regular weekly study schedule with manageable study blocks.");
-  if(d.cgpa<6)tips.push("Revisit foundational concepts and identify subjects where extra practice may help.");
-  if(!tips.length)tips.push("Keep your study routine consistent and review your progress regularly.");
-  document.getElementById("tips").innerHTML=tips.slice(0,2).map(t=>`<div class="tip">${t}</div>`).join("");
-});
-</script>
+<script src="inference.js" defer></script>
 </body>
 </html>
