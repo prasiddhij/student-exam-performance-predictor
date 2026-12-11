@@ -12,11 +12,9 @@ The application accepts five inputs: weekly study hours, attendance percentage, 
 
 The Python training pipeline fits a `sklearn.ensemble.RandomForestRegressor` and exports its fitted decision-tree structures as JSON. The static website loads that JSON and traverses the trees in JavaScript to calculate the forest's mean prediction. This is inference using the fitted scikit-learn model, not a separately written score formula.
 
-## Application preview and screenshots
+## Application preview
 
 **[Open the live predictor](https://prasiddhij.github.io/student-exam-performance-predictor/)** to interact with the browser-based prediction interface.
-
-> **Screenshot status:** No verified application screenshot files are currently committed in this repository. To keep the README accurate, no mock interface image is presented as a real capture. Add genuine browser captures under `docs/screenshots/` when available. Suggested captures: input form, prediction result and evaluation/metrics view.
 
 ## System architecture
 
