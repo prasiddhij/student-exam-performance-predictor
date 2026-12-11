@@ -95,7 +95,6 @@ function renderPrediction() {
   else if (score >= 40) { status.textContent = "PASS RANGE"; status.className = "pill pass"; }
   else { status.textContent = "BELOW PASS RANGE"; status.className = "pill below"; }
   showTips(profile);
-  document.dispatchEvent(new CustomEvent("student-prediction", { detail: { score, profile: { study: profile.study_hours_per_week, attendance: profile.attendance_percent, cgpa: profile.previous_sem_cgpa, sleep: profile.sleep_hours_per_night, extra: profile.extracurricular } } }));
 }
 
 const ids = ["study", "attendance", "cgpa", "sleep"];
@@ -108,7 +107,17 @@ ids.forEach(id => {
   });
 });
 document.getElementById("extra").addEventListener("change", renderPrediction);
-document.getElementById("predict").addEventListener("click", renderPrediction);
+document.getElementById("predict").addEventListener("click", () => {
+  renderPrediction();
+  const score = Number(document.getElementById("score").textContent);
+  document.dispatchEvent(new CustomEvent("student-prediction", { detail: { score, profile: {
+    study: Number(document.getElementById("study").value),
+    attendance: Number(document.getElementById("attendance").value),
+    cgpa: Number(document.getElementById("cgpa").value),
+    sleep: Number(document.getElementById("sleep").value),
+    extra: document.getElementById("extra").value
+  } } }));
+});
 
 (async function initialise() {
   const button = document.getElementById("predict");
