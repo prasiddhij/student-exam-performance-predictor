@@ -191,3 +191,7 @@ The browser application now extends the original Random Forest predictor with:
 - Responsive workspace presentation and dark theme.
 
 Prediction history and planner entries are stored in browser localStorage on the current device. Research metrics and feature-importance values are based on synthetic data and are not evidence of real-world educational validity. The live prediction continues to use the exported fitted Random Forest described above. See [Academic workspace notes](docs/ACADEMIC_WORKSPACE.md).
+
+## Attribution
+
+Created by **Prasiddhi B**.
