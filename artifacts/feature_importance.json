@@ -15,11 +15,11 @@
     },
     {
       "name": "sleep_hours_per_night",
-      "importance": 0.017537578658843977
+      "importance": 0.017537578658843974
     },
     {
       "name": "extracurricular",
-      "importance": 5.114036478231279e-05
+      "importance": 5.114036478232228e-05
     }
   ]
 }
