@@ -29,13 +29,14 @@ jobs:
         run: |
           python generate_dataset.py
           python train_model.py
+          python research_analysis.py
           gzip -n -9 -c artifacts/random_forest_model.json > artifacts/random_forest_model.json.gz
           base64 -w 0 artifacts/random_forest_model.json.gz > artifacts/random_forest_model.json.gz.b64
       - name: Publish generated model and metrics
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artifacts/metrics.json artifacts/random_forest_model.json artifacts/random_forest_model.json.gz.b64
+          git add artifacts/metrics.json artifacts/random_forest_model.json artifacts/random_forest_model.json.gz.b64 artifacts/model_comparison.json artifacts/feature_importance.json
           git commit -m "Build reproducible Random Forest artifacts" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main
