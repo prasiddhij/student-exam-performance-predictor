@@ -95,6 +95,7 @@ function renderPrediction() {
   else if (score >= 40) { status.textContent = "PASS RANGE"; status.className = "pill pass"; }
   else { status.textContent = "BELOW PASS RANGE"; status.className = "pill below"; }
   showTips(profile);
+  document.dispatchEvent(new CustomEvent("student-prediction", { detail: { score, profile: { study: profile.study_hours_per_week, attendance: profile.attendance_percent, cgpa: profile.previous_sem_cgpa, sleep: profile.sleep_hours_per_night, extra: profile.extracurricular } } }));
 }
 
 const ids = ["study", "attendance", "cgpa", "sleep"];
