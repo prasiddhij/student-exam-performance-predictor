@@ -153,6 +153,23 @@ When changing the generator, model parameters, or training data:
 4. Publish the regenerated `artifacts/random_forest_model.json` and `artifacts/metrics.json` with the site.
 5. Confirm that the deployed site is loading the current artifacts, rather than a cached older copy.
 
+## Academic workspace
+
+The browser application now includes an academic workspace alongside the original predictor:
+
+- Prediction history saved locally after an explicit prediction request.
+- Descriptive history chart and CSV export.
+- SGPA average calculator with optional credit weighting.
+- Revision planner with due dates and completion tracking.
+- Short practice quiz covering regression and responsible ML.
+- Research panel comparing a mean baseline, linear regression, Random Forest, Extra Trees and Gradient Boosting on the same synthetic holdout split.
+- Permutation feature-importance diagnostics for the Random Forest.
+- Dark theme and responsive workspace layout.
+
+The additional tools run in the browser except the reproducible model-comparison script. GitHub Actions regenerates the research artifacts alongside the existing model artifacts. Planner and prediction history are stored in browser local storage and are not sent to a server by the feature module.
+
+The comparison metrics and feature importance are based only on synthetic labels. They are not evidence of real-world performance or causal relationships. The live prediction model remains the original exported scikit-learn Random Forest. See [Academic workspace notes](docs/ACADEMIC_WORKSPACE.md).
+
 ## Tests
 
 Run the automated checks with:

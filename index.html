@@ -47,6 +47,7 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px;line-h
 @media(max-width:760px){.layout{grid-template-columns:1fr}header{padding-bottom:56px}.card{padding:20px}}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.metric{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px}.metric span{display:block;font-size:11px;color:var(--muted)}.metric strong{display:block;font-size:19px;margin-top:4px}.model-status{font-size:12px;margin-top:10px;color:var(--muted);line-height:1.5}.model-status.ready{color:#087447}.model-status.error{color:#b33c2b}button:disabled{opacity:.55;cursor:wait;transform:none}
 </style>
+ <link rel="stylesheet" href="features.css?v=20261211-1">
 </head>
 <body>
 <header><div class="wrap">
@@ -74,7 +75,9 @@ footer{text-align:center;color:#8490a2;font-size:12px;padding:0 18px 28px;line-h
 <p class="note">This page runs the fitted Random Forest trees exported from scikit-learn. Metrics are measured on a held-out synthetic test split only. Synthetic results do not establish real-world predictive accuracy; do not use this tool to grade, rank, or make decisions about real students. Read the model card for assumptions and limitations.</p>
 </section>
 </div></main>
+<div id="featureApp"></div>
 <footer><div>© 2026 Prasiddhi B. All rights reserved in original project materials, subject to third-party rights and applicable law.</div><div>Student Exam Performance Predictor</div></footer>
-<script src="inference.js?v=20261210-5" defer></script>
+<script src="inference.js?v=20261211-1" defer></script>
+<script src="features.js?v=20261211-1" defer></script>
 </body>
 </html>
