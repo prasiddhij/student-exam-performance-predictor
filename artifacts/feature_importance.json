@@ -1,0 +1,25 @@
+{
+  "method": "permutation importance on held-out synthetic test data",
+  "features": [
+    {
+      "name": "study_hours_per_week",
+      "importance": 0.517347280104937
+    },
+    {
+      "name": "attendance_percent",
+      "importance": 0.28965716293280197
+    },
+    {
+      "name": "previous_sem_cgpa",
+      "importance": 0.17540683793863476
+    },
+    {
+      "name": "sleep_hours_per_night",
+      "importance": 0.017537578658843977
+    },
+    {
+      "name": "extracurricular",
+      "importance": 5.114036478231279e-05
+    }
+  ]
+}
