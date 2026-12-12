@@ -7,7 +7,7 @@
     },
     {
       "name": "attendance_percent",
-      "importance": 0.28965716293280197
+      "importance": 0.28965716293280186
     },
     {
       "name": "previous_sem_cgpa",
@@ -15,11 +15,11 @@
     },
     {
       "name": "sleep_hours_per_night",
-      "importance": 0.017537578658843953
+      "importance": 0.017537578658843905
     },
     {
       "name": "extracurricular",
-      "importance": 5.1140364782317534e-05
+      "importance": 5.114036478225113e-05
     }
   ]
 }
