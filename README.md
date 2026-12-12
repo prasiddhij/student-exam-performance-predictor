@@ -175,9 +175,6 @@ pytest -q
 
 The tests cover deterministic dataset generation, feature and target ranges, and the training script's model and metrics exports.
 
-## Attribution
-
-Created by **Prasiddhi B**.
 
 ## Latest website updates: academic workspace
 
