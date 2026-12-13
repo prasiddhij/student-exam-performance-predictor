@@ -1,25 +1,42 @@
 {
-  "method": "permutation importance on held-out synthetic test data",
+  "method": "permutation importance on held-out test data; 20 repeats",
+  "data_kind": "synthetic",
   "features": [
     {
       "name": "study_hours_per_week",
-      "importance": 0.517347280104937
+      "importance_mean": 10.208950191172947,
+      "importance_std": 0.3941606270894087,
+      "normalised_share": 0.4978344238823269,
+      "importance": 0.4978344238823269
     },
     {
       "name": "attendance_percent",
-      "importance": 0.28965716293280186
+      "importance_mean": 5.867379209792306,
+      "importance_std": 0.3273799069530724,
+      "normalised_share": 0.2861198550201264,
+      "importance": 0.2861198550201264
     },
     {
       "name": "previous_sem_cgpa",
-      "importance": 0.17540683793863474
+      "importance_mean": 3.8193518631567125,
+      "importance_std": 0.2853245004072254,
+      "normalised_share": 0.18624881097397672,
+      "importance": 0.18624881097397672
     },
     {
       "name": "sleep_hours_per_night",
-      "importance": 0.017537578658843905
+      "importance_mean": 0.6077308814102679,
+      "importance_std": 0.11425653043853044,
+      "normalised_share": 0.02963569686959344,
+      "importance": 0.02963569686959344
     },
     {
       "name": "extracurricular",
-      "importance": 5.114036478225113e-05
+      "importance_mean": 0.0033059547533245137,
+      "importance_std": 0.004585484083635435,
+      "normalised_share": 0.00016121325397643602,
+      "importance": 0.00016121325397643602
     }
-  ]
+  ],
+  "caveat": "Importance measures model reliance under this dataset and metric. It is not causal evidence or an individual explanation."
 }

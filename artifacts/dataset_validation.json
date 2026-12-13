@@ -1,0 +1,18 @@
+{
+  "valid": true,
+  "rows": 1600,
+  "columns": [
+    "study_hours_per_week",
+    "attendance_percent",
+    "previous_sem_cgpa",
+    "sleep_hours_per_night",
+    "extracurricular",
+    "final_exam_score"
+  ],
+  "duplicate_rows": 0,
+  "missing_values": 0,
+  "target_min": 14.95,
+  "target_max": 100.0,
+  "target_mean": 68.288975,
+  "source_file": "student_performance.csv"
+}
