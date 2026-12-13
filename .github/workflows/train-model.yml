@@ -1,44 +1,63 @@
-name: Train and publish Random Forest artifacts
+name: Validate and publish predictor artifacts
 
 on:
   push:
     branches: [main]
     paths-ignore:
       - "artifacts/**"
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  train:
+  quality:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: main
-          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Run regression and export tests
+      - name: Run automated tests
         run: pytest -q
-      - name: Generate reproducible data and train model
+      - name: Reproduce synthetic data and validate schema
         run: |
           python generate_dataset.py
-          python train_model.py
-          python research_analysis.py
+          python validate_dataset.py --data data/student_performance.csv --output artifacts/dataset_validation.json
+      - name: Train and cross-validate model
+        run: python train_model.py --data-kind synthetic --data-source "generate_dataset.py; seed 2026"
+      - name: Run model comparison and permutation importance
+        run: python research_analysis.py
+      - name: Verify generated artifacts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          required = ["metrics.json", "random_forest_model.json",
+                      "model_comparison.json", "feature_importance.json",
+                      "dataset_validation.json"]
+          for name in required:
+              path = Path("artifacts") / name
+              assert path.exists() and path.stat().st_size > 0, name
+          metrics = json.loads(Path("artifacts/metrics.json").read_text())
+          assert metrics["cross_validation"]["folds"] == 5
+          assert metrics["data_kind"] == "synthetic"
+          PY
+      - name: Publish generated artifacts from main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
           gzip -n -9 -c artifacts/random_forest_model.json > artifacts/random_forest_model.json.gz
           base64 -w 0 artifacts/random_forest_model.json.gz > artifacts/random_forest_model.json.gz.b64
-      - name: Publish generated model and metrics
-        run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add artifacts/metrics.json artifacts/random_forest_model.json artifacts/random_forest_model.json.gz.b64 artifacts/model_comparison.json artifacts/feature_importance.json
-          git commit -m "Build reproducible Random Forest artifacts" || exit 0
-          git pull --rebase origin main
+          git config user.email "41898282+users.noreply.github.com"
+          git add artifacts/
+          git diff --cached --quiet && exit 0
+          git commit -m "Build validated predictor artifacts"
           git push origin HEAD:main
