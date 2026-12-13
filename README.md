@@ -215,7 +215,7 @@ For external evaluation, reserve an untouched cohort, institution or later time 
 
 ### Batch CSV analysis
 
-Open [Batch analysis](batch.html) to process up to 5,000 rows locally in the browser. Required headers are the five model features. Invalid rows are retained with a validation message, and results can be exported as CSV. Files are not uploaded to a server.
+Open [Batch analysis](batch.html) to process up to 5,000 rows locally in the browser. Required headers are the five model features, using the documented feature ranges. Invalid rows are retained with a validation message, and results can be exported as CSV. Files are not uploaded to a server.
 
 ### CI and reproducibility
 
