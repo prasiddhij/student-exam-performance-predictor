@@ -46,6 +46,7 @@ def main() -> None:
         raise FileNotFoundError(f"{args.data} not found. Provide a compatible CSV dataset.")
     frame = pd.read_csv(args.data)
     validation = validate_frame(frame)
+    frame[FEATURES + [TARGET]] = frame[FEATURES + [TARGET]].apply(pd.to_numeric, errors="raise")
     X, y = frame[FEATURES], frame[TARGET]
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.20, random_state=SEED)
