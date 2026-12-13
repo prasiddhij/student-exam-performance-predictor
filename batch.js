@@ -21,7 +21,7 @@ function parseCSV(text){
 function predict(row){
  const values=FEATURES.map(k=>Number(row[k]));
  if(FEATURES.some((k,i)=>row[k]===""||!Number.isFinite(values[i])))throw Error("Every required feature must contain a finite number.");
- const ranges=[[0,40],[0,100],[0,10],[0,24],[0,1]];
+ const ranges=[[0,40],[50,100],[4,9],[4,9],[0,1]];
  values.forEach((v,i)=>{if(v<ranges[i][0]||v>ranges[i][1])throw Error(FEATURES[i]+" is outside its allowed range.");});
  if(![0,1].includes(values[4]))throw Error("extracurricular must be 0 or 1.");
  let sum=0;
