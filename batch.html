@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch Analysis | Student Performance Predictor</title>
+<meta name="description" content="Run local batch estimates with the exported Student Exam Performance Predictor model.">
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#64748b;--line:#e5eaf1;--paper:#f5f7fb;--blue:#315efb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#101d35,#233d70);color:white;padding:34px 20px}
+main{max-width:900px;margin:28px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+h1{margin:4px 0;font-size:clamp(26px,5vw,38px)}h2{font-size:18px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}
+a{color:var(--blue)}button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}button:disabled{opacity:.5}
+input[type=file]{display:block;margin:16px 0;max-width:100%}.status{padding:12px;border-radius:9px;background:#f1f5f9;font-size:13px;margin:12px 0}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap}code{background:#eef2f7;padding:2px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div style="max-width:900px;margin:auto"><div class="muted" style="color:#c7d5f4">ACADEMIC ANALYTICS</div><h1>Batch analysis</h1><p>Run multiple rows through the same exported Random Forest used by the main predictor.</p></div></header>
+<main>
+<section class="card"><h2>Upload a CSV file</h2>
+<p class="muted">Required headers: study_hours_per_week, attendance_percent, previous_sem_cgpa, sleep_hours_per_night, extracurricular. The extracurricular field must be 0 or 1. The file is processed in your browser and is not uploaded.</p>
+<p class="muted">Feature ranges: study 0–40 hours, attendance 0–100%, CGPA 0–10, sleep 0–24 hours. This tool provides estimates only and is not validated for real-student decisions.</p>
+<input id="csvFile" type="file" accept=".csv,text/csv">
+<div class="actions"><button id="run" disabled>Run batch estimates</button><button id="download" disabled>Download results CSV</button><a href="./">Return to predictor</a></div>
+<div id="status" class="status" role="status">Loading model…</div>
+</section>
+<section class="card"><h2>Results</h2><p id="summary" class="muted">Upload a CSV file to begin.</p><div class="table-wrap"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></section>
+</main>
+<script src="batch.js" defer></script>
+</body></html>
