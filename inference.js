@@ -28,7 +28,7 @@ async function loadMetrics() {
   try {
     const parsed = JSON.parse(raw);
     if (!Number.isFinite(parsed.mae) || !Number.isFinite(parsed.rmse) ||
-        !Number.isFinite(parsed.r2) || !Number.isFinite(parsed.synthetic_mean_score)) {
+        !Number.isFinite(parsed.r2) || !Number.isFinite(parsed.synthetic_mean_score ?? parsed.target_mean)) {
       throw new Error("Required evaluation fields are missing.");
     }
     return parsed;
@@ -73,8 +73,11 @@ function renderMetrics(metrics) {
   document.getElementById("metricMae").textContent = Number(metrics.mae).toFixed(2);
   document.getElementById("metricRmse").textContent = Number(metrics.rmse).toFixed(2);
   document.getElementById("metricR2").textContent = Number(metrics.r2).toFixed(3);
-  document.getElementById("avgLabel").textContent = Number(metrics.synthetic_mean_score).toFixed(1);
-  document.getElementById("avgBar").style.width = Number(metrics.synthetic_mean_score) + "%";
+  const targetMean = Number(metrics.synthetic_mean_score ?? metrics.target_mean);
+  document.getElementById("avgLabel").textContent = targetMean.toFixed(1);
+  document.getElementById("avgBar").style.width = targetMean + "%";
+  const meanLabel = document.querySelector(".barrow:nth-of-type(2) .barlabel span");
+  if (meanLabel) meanLabel.textContent = metrics.data_kind === "external" ? "Training dataset target mean" : "Synthetic dataset mean";
 }
 
 function renderPrediction() {
