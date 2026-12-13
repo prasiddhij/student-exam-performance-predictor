@@ -5,37 +5,37 @@
     {
       "name": "study_hours_per_week",
       "importance_mean": 10.208950191172947,
-      "importance_std": 0.39416062708940747,
+      "importance_std": 0.39416062708940824,
       "normalised_share": 0.4978344238823269,
       "importance": 0.4978344238823269
     },
     {
       "name": "attendance_percent",
-      "importance_mean": 5.867379209792306,
-      "importance_std": 0.32737990695307273,
-      "normalised_share": 0.2861198550201264,
-      "importance": 0.2861198550201264
+      "importance_mean": 5.867379209792307,
+      "importance_std": 0.3273799069530724,
+      "normalised_share": 0.28611985502012643,
+      "importance": 0.28611985502012643
     },
     {
       "name": "previous_sem_cgpa",
-      "importance_mean": 3.819351863156714,
-      "importance_std": 0.2853245004072256,
-      "normalised_share": 0.1862488109739768,
-      "importance": 0.1862488109739768
+      "importance_mean": 3.819351863156713,
+      "importance_std": 0.2853245004072255,
+      "normalised_share": 0.18624881097397675,
+      "importance": 0.18624881097397675
     },
     {
       "name": "sleep_hours_per_night",
-      "importance_mean": 0.6077308814102679,
-      "importance_std": 0.11425653043853028,
-      "normalised_share": 0.02963569686959344,
-      "importance": 0.02963569686959344
+      "importance_mean": 0.6077308814102678,
+      "importance_std": 0.1142565304385306,
+      "normalised_share": 0.02963569686959343,
+      "importance": 0.02963569686959343
     },
     {
       "name": "extracurricular",
-      "importance_mean": 0.003305954753324425,
-      "importance_std": 0.004585484083635423,
-      "normalised_share": 0.00016121325397643169,
-      "importance": 0.00016121325397643169
+      "importance_mean": 0.0033059547533246026,
+      "importance_std": 0.004585484083635674,
+      "normalised_share": 0.00016121325397644036,
+      "importance": 0.00016121325397644036
     }
   ],
   "caveat": "Importance measures model reliance under this dataset and metric. It is not causal evidence or an individual explanation."
