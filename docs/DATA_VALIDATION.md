@@ -7,9 +7,9 @@ A CSV supplied to the training pipeline must contain these exact columns:
 | Column | Meaning | Accepted range |
 |---|---|---:|
 | study_hours_per_week | Weekly study hours | 0–40 |
-| attendance_percent | Attendance percentage | 0–100 |
-| previous_sem_cgpa | Previous semester CGPA | 0–10 |
-| sleep_hours_per_night | Average nightly sleep hours | 0–24 |
+| attendance_percent | Attendance percentage | 50–100 |
+| previous_sem_cgpa | Previous semester CGPA | 4–10 |
+| sleep_hours_per_night | Average nightly sleep hours | 4–9 |
 | extracurricular | Binary indicator (no=0, yes=1) | 0 or 1 |
 | final_exam_score | Observed examination score | 0–100 |
 
