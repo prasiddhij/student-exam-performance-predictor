@@ -17,12 +17,12 @@ At least 100 complete rows are required by the current validation utility. Rows 
 
 ## Validate before training
 
-\`\`\`bash
+```bash
 python validate_dataset.py --data path/to/your_dataset.csv --output artifacts/dataset_validation.json
 python train_model.py --data path/to/your_dataset.csv --data-kind external --data-source "Dataset title, version, publisher and licence"
 python research_analysis.py
 pytest -q
-\`\`\`
+```
 
 The external dataset must be lawfully obtained and its licence must permit the intended use. Record its title, publisher, version, access date, licence, target definition, population, collection period and any preprocessing. Do not commit private student records or identifying information. Use a de-identified, appropriately authorised dataset and keep it outside the public repository unless redistribution is explicitly permitted.
 
