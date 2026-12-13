@@ -78,6 +78,10 @@ function renderMetrics(metrics) {
   document.getElementById("avgBar").style.width = targetMean + "%";
   const meanLabel = document.getElementById("avgBar").closest(".barrow").querySelector(".barlabel span");
   if (meanLabel) meanLabel.textContent = metrics.data_kind === "external" ? "Training dataset target mean" : "Synthetic dataset mean";
+  const metricsHeading = document.querySelector("#metricMae").closest(".metrics").previousElementSibling;
+  if (metricsHeading) metricsHeading.textContent = metrics.data_kind === "external" ? "Held-out test-set metrics · external dataset" : "Held-out test-set metrics · synthetic data";
+  const caveat = document.querySelector(".note");
+  if (caveat && metrics.data_kind === "external") caveat.textContent = "This page runs the fitted Random Forest trees exported from scikit-learn. Metrics describe the supplied external dataset and split only; they do not establish generalisation to other institutions, cohorts or future terms. Do not use this tool to grade, rank, or make consequential decisions about real students. Read the model card for assumptions and limitations.";
 }
 
 function renderPrediction() {
