@@ -11,7 +11,7 @@ RANGES = {
     "study_hours_per_week": (0, 40),
     "attendance_percent": (0, 100),
     "previous_sem_cgpa": (0, 10),
-    "sleep_hours_per_night": (0, 24),
+    "sleep_hours_per_night": (4, 9),
     "extracurricular": (0, 1),
     "final_exam_score": (0, 100),
 }
