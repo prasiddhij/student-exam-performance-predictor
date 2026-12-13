@@ -20,7 +20,7 @@ At least 100 complete rows are required by the current validation utility. Rows 
 ```bash
 python validate_dataset.py --data path/to/your_dataset.csv --output artifacts/dataset_validation.json
 python train_model.py --data path/to/your_dataset.csv --data-kind external --data-source "Dataset title, version, publisher and licence"
-python research_analysis.py
+python research_analysis.py --data path/to/your_dataset.csv --data-kind external
 pytest -q
 ```
 
