@@ -76,7 +76,7 @@ function renderMetrics(metrics) {
   const targetMean = Number(metrics.synthetic_mean_score ?? metrics.target_mean);
   document.getElementById("avgLabel").textContent = targetMean.toFixed(1);
   document.getElementById("avgBar").style.width = targetMean + "%";
-  const meanLabel = document.querySelector(".barrow:nth-of-type(2) .barlabel span");
+  const meanLabel = document.getElementById("avgBar").closest(".barrow").querySelector(".barlabel span");
   if (meanLabel) meanLabel.textContent = metrics.data_kind === "external" ? "Training dataset target mean" : "Synthetic dataset mean";
 }
 
