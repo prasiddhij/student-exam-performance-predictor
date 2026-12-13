@@ -1,5 +1,6 @@
 """Compare regressors with a holdout test and 5-fold CV; report permutation importance."""
 from pathlib import Path
+import argparse
 import json
 import numpy as np
 import pandas as pd
@@ -29,7 +30,11 @@ def model_catalog():
     ]
 
 def main():
-    frame = pd.read_csv(DATA)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=DATA)
+    parser.add_argument("--data-kind", choices=["synthetic", "external"], default="synthetic")
+    args = parser.parse_args()
+    frame = pd.read_csv(args.data)
     X, y = frame[FEATURES], frame["final_exam_score"]
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=.2, random_state=42)
@@ -67,12 +72,12 @@ def main():
         item["importance"] = item["normalised_share"]
     OUT.mkdir(exist_ok=True)
     (OUT / "model_comparison.json").write_text(json.dumps({
-        "data_kind":"synthetic", "split_seed":42, "cv_method":"5-fold shuffled KFold on training partition",
+        "data_kind":args.data_kind, "source_file":args.data.name, "split_seed":42, "cv_method":"5-fold shuffled KFold on training partition",
         "train_rows":len(X_train), "test_rows":len(X_test), "models":results,
         "interpretation":"Holdout and CV results describe synthetic labels only; model rankings may not transfer to real populations."
     }, indent=2)+"\n")
     (OUT / "feature_importance.json").write_text(json.dumps({
-        "method":"permutation importance on held-out synthetic test data; 20 repeats",
+        "method":"permutation importance on held-out test data; 20 repeats", "data_kind":args.data_kind,
         "features":importance,
         "caveat":"Importance measures model reliance under this dataset and metric. It is not causal evidence or an individual explanation."
     }, indent=2)+"\n")
