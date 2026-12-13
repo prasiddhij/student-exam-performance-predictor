@@ -9,8 +9,8 @@ FEATURES = ["study_hours_per_week", "attendance_percent", "previous_sem_cgpa",
 TARGET = "final_exam_score"
 RANGES = {
     "study_hours_per_week": (0, 40),
-    "attendance_percent": (0, 100),
-    "previous_sem_cgpa": (0, 10),
+    "attendance_percent": (50, 100),
+    "previous_sem_cgpa": (4, 10),
     "sleep_hours_per_night": (4, 9),
     "extracurricular": (0, 1),
     "final_exam_score": (0, 100),
