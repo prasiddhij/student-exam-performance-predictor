@@ -64,6 +64,7 @@ def main():
     total = sum(max(0, x["importance_mean"]) for x in importance)
     for item in importance:
         item["normalised_share"] = max(0, item["importance_mean"]) / total if total else 0.0
+        item["importance"] = item["normalised_share"]
     OUT.mkdir(exist_ok=True)
     (OUT / "model_comparison.json").write_text(json.dumps({
         "data_kind":"synthetic", "split_seed":42, "cv_method":"5-fold shuffled KFold on training partition",
