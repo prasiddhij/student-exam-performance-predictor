@@ -250,3 +250,8 @@ When changing the dataset, model parameters or training pipeline:
 ## Attribution
 
 Created by **Prasiddhi B**.
+
+## Other Projects
+
+- [Student Performance Indicator](https://github.com/prasiddhij/student-exam-performance-predictor) — Machine-learning project for exploring student performance prediction.
+- [EtudiantAssist](https://prasiddhij.github.io/etudiantassist/) — Student-focused academic resource and project portal. [Source repository](https://github.com/prasiddhij/etudiantassist).
