@@ -5,35 +5,35 @@
     {
       "name": "study_hours_per_week",
       "importance_mean": 10.208950191172947,
-      "importance_std": 0.39416062708940763,
+      "importance_std": 0.3941606270894083,
       "normalised_share": 0.49783442388232685,
       "importance": 0.49783442388232685
     },
     {
       "name": "attendance_percent",
       "importance_mean": 5.867379209792307,
-      "importance_std": 0.32737990695307234,
+      "importance_std": 0.3273799069530724,
       "normalised_share": 0.2861198550201264,
       "importance": 0.2861198550201264
     },
     {
       "name": "previous_sem_cgpa",
       "importance_mean": 3.819351863156714,
-      "importance_std": 0.2853245004072258,
+      "importance_std": 0.28532450040722585,
       "normalised_share": 0.18624881097397675,
       "importance": 0.18624881097397675
     },
     {
       "name": "sleep_hours_per_night",
       "importance_mean": 0.6077308814102685,
-      "importance_std": 0.11425653043853028,
+      "importance_std": 0.11425653043853054,
       "normalised_share": 0.029635696869593466,
       "importance": 0.029635696869593466
     },
     {
       "name": "extracurricular",
       "importance_mean": 0.0033059547533253577,
-      "importance_std": 0.004585484083635512,
+      "importance_std": 0.004585484083635592,
       "normalised_share": 0.00016121325397647714,
       "importance": 0.00016121325397647714
     }
