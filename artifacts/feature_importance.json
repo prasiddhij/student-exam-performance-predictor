@@ -5,37 +5,37 @@
     {
       "name": "study_hours_per_week",
       "importance_mean": 10.208950191172947,
-      "importance_std": 0.3941606270894083,
-      "normalised_share": 0.49783442388232685,
-      "importance": 0.49783442388232685
+      "importance_std": 0.3941606270894087,
+      "normalised_share": 0.497834423882327,
+      "importance": 0.497834423882327
     },
     {
       "name": "attendance_percent",
-      "importance_mean": 5.867379209792307,
-      "importance_std": 0.3273799069530724,
-      "normalised_share": 0.2861198550201264,
-      "importance": 0.2861198550201264
+      "importance_mean": 5.867379209792306,
+      "importance_std": 0.3273799069530726,
+      "normalised_share": 0.28611985502012643,
+      "importance": 0.28611985502012643
     },
     {
       "name": "previous_sem_cgpa",
-      "importance_mean": 3.819351863156714,
-      "importance_std": 0.28532450040722585,
-      "normalised_share": 0.18624881097397675,
-      "importance": 0.18624881097397675
+      "importance_mean": 3.819351863156713,
+      "importance_std": 0.2853245004072253,
+      "normalised_share": 0.18624881097397677,
+      "importance": 0.18624881097397677
     },
     {
       "name": "sleep_hours_per_night",
-      "importance_mean": 0.6077308814102685,
-      "importance_std": 0.11425653043853054,
-      "normalised_share": 0.029635696869593466,
-      "importance": 0.029635696869593466
+      "importance_mean": 0.6077308814102678,
+      "importance_std": 0.11425653043853036,
+      "normalised_share": 0.02963569686959344,
+      "importance": 0.02963569686959344
     },
     {
       "name": "extracurricular",
-      "importance_mean": 0.0033059547533253577,
-      "importance_std": 0.004585484083635592,
-      "normalised_share": 0.00016121325397647714,
-      "importance": 0.00016121325397647714
+      "importance_mean": 0.0033059547533244695,
+      "importance_std": 0.004585484083635353,
+      "normalised_share": 0.00016121325397643388,
+      "importance": 0.00016121325397643388
     }
   ],
   "caveat": "Importance measures model reliance under this dataset and metric. It is not causal evidence or an individual explanation."
