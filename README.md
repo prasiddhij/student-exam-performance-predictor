@@ -247,7 +247,11 @@ When changing the dataset, model parameters or training pipeline:
 6. Publish the model and matching research artifacts.
 7. Check the deployed application to confirm it loads the latest files.
 
-## Attribution
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, testing expectations and responsible-use guidelines. Use the issue templates to report reproducible defects or propose focused improvements.
+
+
 
 Created by **Prasiddhi B**.
 
